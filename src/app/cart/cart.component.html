@@ -1,0 +1,18 @@
+<h2>Shopping Cart</h2>
+
+<!-- Show this section if the cart is empty -->
+<div *ngIf="cartItemCount === 0; else itemsList">
+  <p>Your cart is empty.</p>
+</div>
+
+<!-- Show this section if there are items in the cart -->
+<ng-template #itemsList>
+  <p>You have {{ cartItemCount }} item(s) in your cart.</p>
+  <ul>
+    <li *ngFor="let item of cartItems">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <p>Price: {{ item.price | currency }}</p>
+    </li>
+  </ul>
+</ng-template>

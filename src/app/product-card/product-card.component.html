@@ -1,0 +1,62 @@
+
+
+
+
+
+    <div class="card h-100">
+        <img [src]="productItem.image" class="card-img-top" alt="..." />
+        <div class="card-body">
+          @if(productItem.rating > 3){
+          <span class="badge text-bg-success">{{ productItem.rating }}</span>
+          } @else {
+          <span class="badge text-bg-danger">{{ productItem.rating }}</span>
+          }
+          <a [routerLink]="['/recipe-details' , productItem.id]">
+            <h5
+            class="card-title"
+            [ngClass]="
+              productItem.difficulty === 'Easy'
+                ? 'text-success'
+                : productItem.difficulty === 'Medium'
+                ? 'text-warning'
+                : 'text-danger'
+            "
+          >
+            {{ productItem.name | uppercase }}
+          </h5>
+          </a>
+      
+          <h6
+            [ngStyle]="{
+              'background-color':
+              productItem.prepTimeMinutes <= 15 ? '#00800042' : '#ff00004d'
+            }"
+          >
+            Preparation Time: {{ productItem.prepTimeMinutes }}
+          </h6>
+          <ul>
+            @for (ingredient of productItem.ingredients; track $index) {
+            <li>
+              {{ ingredient }}
+            </li>
+            }
+          </ul>
+          <p>Release Date: {{ productItem.releaseDate | date : "medium" }}</p>
+          <button class="btn btn-primary" (click)="handleRedirect(productItem.id)">
+            View
+          </button>
+          <button
+            class="btn btn-danger mx-2"
+            (click)="handleDeleteProduct(productItem.id)"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+      
+      <!-- HTML -->
+      <!--<a routerLink="/path">-->
+      
+      <!-- TS -->
+      <!-- router => this.router.navigate(['/path']) -->
+      
